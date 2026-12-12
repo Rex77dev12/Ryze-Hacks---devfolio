@@ -207,7 +207,7 @@ function landing() {
           el('input', { type: 'checkbox', onchange: (e) => { demo = e.target.checked; } }),
           el('span', {}, 'Demo mode: fixed scenarios that are the same for everyone (for judges and walkthroughs)')),
         el('div', { class: 'row' }, el('button', { class: 'btn', type: 'submit' }, 'Try the lab')),
-        el('p', { class: 'small' }, 'No sign-up. About 10 to 15 minutes for all three scenarios.'),
+        el('p', { class: 'small' }, 'No sign-up. Three short scenarios: on your own, with a coach, then on your own again.'),
       ),
     ),
   );
@@ -234,6 +234,13 @@ function labView() {
       phaseTag(s),
     ),
     s.submitted ? resultPanel() : null,
+    !s.submitted && !s.receipts.length && s.phase === 'baseline'
+      ? el('ol', { class: 'notice tutorial', 'aria-label': 'How to work in the lab' },
+        el('li', {}, 'Pick a device in the list (or the diagram).'),
+        el('li', {}, 'Run checks on it. Each result is recorded as an observation.'),
+        el('li', {}, 'Tick “Cite” on observations that support your answer.'),
+        el('li', {}, 'Choose a diagnosis, a fix and a prediction, then submit. Nothing is timed.'))
+      : null,
     el('div', { class: 'lab' },
       el('section', { 'aria-labelledby': 'net-h' },
         el('h2', { id: 'net-h' }, 'Network'),
@@ -580,6 +587,12 @@ function reviewContent(rep) {
       el('div', { class: 'metric' }, el('div', { class: 'k' }, 'T − B · change on your own'), el('div', { class: 'v' }, signed(m.transferMinusBaseline))),
       el('div', { class: 'metric' }, el('div', { class: 'k' }, 'P − T · drop without the coach'), el('div', { class: 'v' }, signed(m.practiceMinusTransfer)))),
     el('p', { class: 'small' }, m.note),
+    rep.revisit
+      ? el('section', { class: 'notice', 'aria-labelledby': 'rv-h' },
+        el('h2', { id: 'rv-h' }, `Revisit first: ${rep.revisit.label}`),
+        el('p', {}, rep.revisit.unlocks.length ? `It comes before: ${rep.revisit.unlocks.join(', ')}. Strengthen this one and the rest gets easier.` : 'This is the skill to work on next.'),
+        el('button', { class: 'btn teal', type: 'button', onclick: () => practiseAgain(rep.family) }, 'Practise this fault family again'))
+      : (m.T != null ? el('p', { class: 'notice' }, 'Every skill tested in the transfer scenario was shown on your own. Try another fault family next.') : null),
     el('h2', {}, 'Skills shown in the transfer scenario'),
     skillDag(rep),
     skillTable(rep),
@@ -592,6 +605,17 @@ function reviewContent(rep) {
       el('button', { class: 'btn ghost', type: 'button', onclick: () => window.print() }, 'Print'),
       el('button', { class: 'btn danger', type: 'button', onclick: startOver }, 'Delete my session and start again')),
   ];
+}
+
+function practiseAgain(family) {
+  run(async () => {
+    const data = await api('POST', '/api/session', { family });
+    state.showSwitch = false;
+    adopt(data.session);
+    render();
+    focusMain();
+    say('New session started. Your previous session was replaced.');
+  });
 }
 
 function skillDag(rep) {

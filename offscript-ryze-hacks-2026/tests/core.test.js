@@ -75,18 +75,15 @@ test('evidence: duplicates count once, foreign receipts are ignored, one receipt
   assert.equal(res.parts.correction, null);
 });
 
-test('a fix with an unneeded extra change gets partial correction credit', () => {
-  const s = createSession({ family: 'service', secret: SECRET });
-  const a = current(s);
-  const priv = a.scenario.private;
-  const ids = Object.entries(priv.changeIdToKey);
-  const valid = ids.find(([, k]) => priv.key.validChanges.includes(k))[0];
-  const harmless = ids.find(([, k]) => k === 'gw-to-dns' || k === 'dns-to-router');
-  const res = grade(priv, [], { diagnosisId: null, evidence: [], changeIds: [valid, harmless[0]], predictionId: null });
-  // the decoys here break the path, so the combination must not count as fixed
-  assert.equal(res.parts.correction, 0);
-  const res2 = grade(priv, [], { diagnosisId: null, evidence: [], changeIds: [valid], predictionId: null });
-  assert.equal(res2.parts.correction, 25);
+test('fix scoring: needed change 25, needed plus harmless extra 15, needed plus harmful extra 0', () => {
+  const s = createSession({ family: 'dns', secret: SECRET });
+  const priv = current(s).scenario.private;
+  const idOf = (key) => Object.entries(priv.changeIdToKey).find(([, k]) => k === key)[0];
+  const valid = idOf(priv.key.validChanges[0]);
+  const g = (changeIds) => grade(priv, [], { diagnosisId: null, evidence: [], changeIds, predictionId: null }).parts.correction;
+  assert.equal(g([valid]), 25);
+  assert.equal(g([valid, idOf('restart-app')]), 15); // the app was already running
+  assert.equal(g([valid, idOf('gw-to-ns')]), 0); // breaks the route to the server
 });
 
 test('state machine: order, guards, revisions and no change after submit', () => {
@@ -175,4 +172,17 @@ test('skill graph is acyclic and cycles are rejected', () => {
   assert.equal(topoOrder().length, SKILLS.length);
   assert.throws(() => topoOrder(SKILLS, [...SKILL_EDGES, ['evidence-based-troubleshooting', 'local-vs-remote']]), /cycle/);
   assert.throws(() => topoOrder(SKILLS, [['nope', 'local-vs-remote']]), /unknown/);
+});
+
+test('evidence map points at the earliest skill that needs practice', async () => {
+  const { revisitFirst } = await import('../src/core/session.js');
+  assert.equal(revisitFirst({}), null);
+  const r = revisitFirst({ 'address-vs-name': 'needs practice', 'dns-diagnosis': 'needs practice', 'evidence-based-troubleshooting': 'needs practice' });
+  assert.equal(r.id, 'address-vs-name');
+  assert.deepEqual(r.unlocks, ['Diagnose name resolution']);
+  const s = createSession({ family: 'dns', secret: SECRET });
+  for (const to of ['practice', 'transfer', 'review']) { play(s, false); advance(s, { revision: s.revision, to }, SECRET); }
+  const rep = report(s);
+  assert.equal(rep.revisit.id, 'address-vs-name');
+  assert.equal(rep.metrics.T, 0);
 });

@@ -11,7 +11,7 @@ import { runProbe } from './probes.js';
 import { cloneModel } from './netsim.js';
 import { grade } from './scoring.js';
 import { metrics } from './metrics.js';
-import { SKILLS, SKILL_EDGES, skillStatuses } from './skills.js';
+import { SKILLS, SKILL_EDGES, STATUS, skillStatuses, topoOrder } from './skills.js';
 import { FAMILY_ORDER } from './catalog.js';
 
 export const ORDER = ['baseline', 'practice', 'transfer', 'review'];
@@ -214,14 +214,16 @@ export function report(s) {
   const P = last('practice');
   const T = last('transfer');
   const m = metrics({ baseline: B ? B.result.total : null, practice: P ? P.result.total : null, transfer: T ? T.result.total : null });
+  const transferSkills = skillStatuses(T && T.result);
   return {
     family: s.family,
     demo: s.demo,
     complete: s.phase === 'review',
+    revisit: revisitFirst(transferSkills),
     metrics: m,
     skillGraph: { skills: SKILLS, edges: SKILL_EDGES },
     // Independence is judged on transfer alone: no coach, unseen variant.
-    skillsTransfer: skillStatuses(T && T.result),
+    skillsTransfer: transferSkills,
     skillsBaseline: skillStatuses(B && B.result),
     attempts: done.map((x) => ({
       phase: x.phase,
@@ -235,4 +237,14 @@ export function report(s) {
       reasons: x.result.reasons,
     })),
   };
+}
+
+// The earliest skill (in prerequisite order) that needs practice, so the
+// learner repairs the foundation before the skill built on it.
+export function revisitFirst(statuses) {
+  const id = topoOrder().find((k) => statuses[k] === STATUS.NEEDS_PRACTICE);
+  if (!id) return null;
+  const skill = SKILLS.find((x) => x.id === id);
+  const builds = SKILL_EDGES.filter(([a]) => a === id).map(([, b]) => SKILLS.find((x) => x.id === b).label);
+  return { id, label: skill.label, unlocks: builds };
 }

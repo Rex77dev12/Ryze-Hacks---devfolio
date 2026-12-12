@@ -4,7 +4,7 @@ import { createSession, submit, advance, current } from '../src/core/session.js'
 import { requestHint, checkOutput, buildRequest, SOURCES, _resetSpend } from '../src/tutor/tutor.js';
 import { makeProvider } from '../src/tutor/remote.js';
 import { createStore } from '../src/server/store.js';
-import { idealPlay, wrongAnswer } from './helpers.js';
+import { wrongAnswer } from './helpers.js';
 
 const SECRET = 't';
 
@@ -127,11 +127,13 @@ test('remote adapter: parses JSON text, treats refusal and truncation as failure
   await assert.rejects(mk({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'nope' }] }).hint({}));
 });
 
-test('curated coach alone can walk a learner to full marks in practice', async () => {
+test('built-in tier 3 hint suggests an allowed check', async () => {
   const { store, s } = practiceSession('dns');
   const h3 = [];
   for (let i = 0; i < 3; i += 1) h3.push((await ask(store, s, null)).hint);
-  assert.ok(h3[2].nextProbeId === '' || /^[a-z0-9-]+:(config|resolve|reach|service)$/.test(h3[2].nextProbeId));
-  const ideal = idealPlay(s);
-  assert.ok(ideal.probes.length === 3);
+  assert.deepEqual(h3.map((h) => h.tier), [1, 2, 3]);
+  assert.match(h3[2].nextProbeId, /^[a-z0-9-]+:(config|resolve|reach|service)$/);
+  const [nodeId, probe] = h3[2].nextProbeId.split(':');
+  const node = current(s).scenario.public.nodes.find((x) => x.id === nodeId);
+  assert.ok(node && node.probes.some((p) => p.id === probe));
 });

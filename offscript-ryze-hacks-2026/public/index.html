@@ -1,1 +1,58 @@
-<!doctype html><title>t</title>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OFFSCRIPT · network troubleshooting lab</title>
+  <meta name="description" content="Practise troubleshooting a fictional network with a coach, then prove the skill without one.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⌁</span>
+      <span class="wordmark">OFFSCRIPT</span>
+    </div>
+    <nav id="stepper" class="stepper" aria-label="Lab progress"></nav>
+    <button id="prefs-toggle" class="btn ghost" type="button" aria-expanded="false" aria-controls="prefs">Display</button>
+  </header>
+  <section id="prefs" class="prefs" hidden aria-label="Display settings">
+    <fieldset>
+      <legend>Text size</legend>
+      <label><input type="radio" name="text" value="standard"> Standard</label>
+      <label><input type="radio" name="text" value="large"> Large</label>
+    </fieldset>
+    <fieldset>
+      <legend>Contrast</legend>
+      <label><input type="radio" name="contrast" value="standard"> Standard</label>
+      <label><input type="radio" name="contrast" value="high"> High</label>
+    </fieldset>
+    <fieldset>
+      <legend>Motion</legend>
+      <label><input type="radio" name="motion" value="system"> Follow my device</label>
+      <label><input type="radio" name="motion" value="reduce"> Reduce</label>
+    </fieldset>
+  </section>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <main id="main" tabindex="-1"></main>
+  <footer class="foot">
+    <details>
+      <summary>How it works</summary>
+      <p>You fix a fictional campus network three times. First on your own (baseline), then with a coach (practice), then on a new network with the coach switched off (transfer). The transfer score is the one that shows what you can do on your own.</p>
+      <p>Every observation comes from a simulator, and the server grades your answer by applying your fix to a copy of the network. Nothing here touches a real network: all names end in <code>.test</code> and all addresses are documentation ranges.</p>
+    </details>
+    <details>
+      <summary>Privacy</summary>
+      <p>No account, no name, no email. Your progress lives in a session on the server, linked to one cookie, and expires after seven days or when you choose “Delete my session”. If the AI coach is switched on, the hint request sends your scenario observations and any question you type to the AI provider. It never sends the answer.</p>
+    </details>
+    <details>
+      <summary>Accessibility</summary>
+      <p>Everything works with a keyboard. Each device has a button in the device list, so you never need the diagram. Status changes are announced. Colour is never the only signal: every state also has a text label. Use Display to enlarge text, raise contrast or reduce motion.</p>
+    </details>
+    <p class="small">Built for Ryze Hacks 2026 · AI in Education.</p>
+  </footer>
+</body>
+</html>

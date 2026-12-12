@@ -75,9 +75,12 @@ export function buildRequest(attempt, { question = '', preference = 'brief' } = 
   };
   // What the coach must never say. Kept server-side, not sent to any model.
   const validLabels = priv.changes.filter((c) => priv.key.validChanges.includes(c.key)).map((c) => c.label);
+  // Also the action part of each valid fix ("Start the grades app") and its
+  // target value ("listen on port 443", "198.51.100.68").
+  const fragments = validLabels.flatMap((l) => [l.split(' on ')[0], l.includes(' to ') ? l.slice(l.lastIndexOf(' to ') + 4) : '']).filter((f) => f.length >= 8);
   const ctx = {
     allowedProbeIds: allowed,
-    secretLabels: [...validLabels, ...priv.key.diagnoses.map((d) => DIAGNOSES.find((x) => x.id === d).label)],
+    secretLabels: [...validLabels, ...fragments, ...priv.key.diagnoses.map((d) => DIAGNOSES.find((x) => x.id === d).label)],
     secretIps: validLabels.flatMap((l) => l.match(IPV4) || []),
   };
   return { request, ctx };

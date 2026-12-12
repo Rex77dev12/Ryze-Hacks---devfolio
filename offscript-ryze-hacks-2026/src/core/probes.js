@@ -31,7 +31,7 @@ function traceText(model, t, dstLabel) {
     case 'no-reply':
       return `no reply from ${dstLabel}`;
     case 'no-gateway':
-      return `no reply: the laptop has no default gateway set`;
+      return `no reply: ${name(model, t.at)} has no default gateway set`;
     case 'gateway-off-link':
       return `no reply: the next hop configured on ${name(model, t.at)} is not on any of its local networks`;
     case 'gateway-no-reply': {

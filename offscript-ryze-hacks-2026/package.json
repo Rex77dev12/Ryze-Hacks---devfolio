@@ -1,0 +1,15 @@
+{
+  "name": "offscript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OFFSCRIPT: a network troubleshooting lab that measures whether a learner can work without the AI coach.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server/index.js",
+    "test": "node --test tests/*.test.js",
+    "eval:tutor": "node scripts/eval-tutor.mjs",
+    "solve": "node scripts/solver-playthrough.mjs"
+  },
+  "optionalDependencies": {}
+}

@@ -186,3 +186,15 @@ test('evidence map points at the earliest skill that needs practice', async () =
   assert.equal(rep.revisit.id, 'address-vs-name');
   assert.equal(rep.metrics.T, 0);
 });
+
+test('an attempt handed in blank counts as not tested, never as failed', () => {
+  const s = createSession({ family: 'dns', secret: SECRET });
+  for (const to of ['practice', 'transfer', 'review']) {
+    submit(s, { scenarioId: current(s).scenario.public.id, revision: s.revision, answer: { diagnosisId: null, evidence: [], changeIds: [], predictionId: null } });
+    advance(s, { revision: s.revision, to }, SECRET);
+  }
+  const rep = report(s);
+  assert.deepEqual([...new Set([...Object.values(rep.skillsTransfer), ...Object.values(rep.skillsBaseline)])], ['not tested']);
+  assert.equal(rep.revisit, null);
+  assert.ok(rep.attempts.every((a) => Object.values(a.parts).every((v) => v === null)));
+});

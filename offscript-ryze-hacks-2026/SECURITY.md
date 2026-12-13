@@ -6,10 +6,10 @@
 - **Sessions:** 144-bit random id in an `HttpOnly`, `SameSite=Strict` cookie (`Secure` when `OFFSCRIPT_HTTPS=1`). Seven-day expiry, size-capped store, delete on request.
 - **CSRF:** every state-changing request needs the `X-Requested-With: offscript` header and, when an `Origin` header is present, a same-origin match. No CORS is enabled.
 - **Input:** JSON only, 16 KB limit, strict schemas that reject unknown fields, bounded strings and arrays, and allow-listed ids.
-- **Abuse limits:** per-IP request and session-creation limits, per-attempt check limit, hint caps per attempt and session, a daily cap on AI calls, request and header timeouts.
+- **Abuse limits:** per-IP request and session-creation limits (page files have a separate, larger one), per-attempt check limit, hint caps per attempt and session, a daily cap on AI calls, request and header timeouts.
 - **Headers:** a strict Content-Security-Policy (`default-src 'self'`, no inline script or style), `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, `Permissions-Policy`, and HSTS when on HTTPS.
 - **Output:** the front end inserts all server text with `textContent`, never as HTML.
-- **Static files:** served only from `public/`; path traversal is refused (tested).
+- **Static files:** served only from `public/`; path traversal is refused (tested). Fonts and 3D code are served from the same place, so the page loads nothing from other sites.
 - **AI coach:** server side only; output is validated and replaced by a built-in hint when it fails a check. The student's question is passed as data with an instruction not to treat it as instructions.
 - **No real network activity:** the simulator is pure computation over fictional data.
 

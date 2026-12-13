@@ -1,0 +1,290 @@
+{
+ "dns": {
+  "title": "courses.summit.test will not open",
+  "app": {
+   "name": "courses.summit.test",
+   "port": 443
+  },
+  "clientId": "laptop",
+  "edges": [
+   {
+    "from": "laptop",
+    "to": "ns1"
+   },
+   {
+    "from": "laptop",
+    "to": "edge"
+   },
+   {
+    "from": "ns1",
+    "to": "edge"
+   },
+   {
+    "from": "edge",
+    "to": "app"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "laptop",
+    "label": "laptop-84",
+    "role": "client",
+    "addresses": [
+     "192.0.2.66/25"
+    ]
+   },
+   {
+    "id": "ns1",
+    "label": "ns1",
+    "role": "resolver",
+    "addresses": [
+     "192.0.2.71/25"
+    ]
+   },
+   {
+    "id": "edge",
+    "label": "edge-router",
+    "role": "router",
+    "addresses": [
+     "192.0.2.1/25",
+     "198.51.100.1/25"
+    ]
+   },
+   {
+    "id": "app",
+    "label": "courses-srv",
+    "role": "server",
+    "addresses": [
+     "198.51.100.102/25"
+    ]
+   }
+  ],
+  "receipts": [
+   {
+    "id": "p1",
+    "nodeId": "edge",
+    "probe": "reach",
+    "observation": "Ping edge-router (192.0.2.1): reply from edge-router on the local network",
+    "hops": [
+     {
+      "from": "laptop",
+      "to": "edge",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "id": "p2",
+    "nodeId": "laptop",
+    "probe": "service",
+    "observation": "Open https://courses.summit.test:443: failed before connecting: the name could not be looked up",
+    "hops": [],
+    "ok": false
+   }
+  ]
+ },
+ "gateway": {
+  "title": "Only campus-wide services fail from laptop-84",
+  "app": {
+   "name": "assignments.summit.test",
+   "port": 443
+  },
+  "clientId": "laptop",
+  "edges": [
+   {
+    "from": "laptop",
+    "to": "dns"
+   },
+   {
+    "from": "laptop",
+    "to": "files"
+   },
+   {
+    "from": "laptop",
+    "to": "rtr"
+   },
+   {
+    "from": "dns",
+    "to": "rtr"
+   },
+   {
+    "from": "files",
+    "to": "rtr"
+   },
+   {
+    "from": "rtr",
+    "to": "app"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "laptop",
+    "label": "laptop-84",
+    "role": "client",
+    "addresses": [
+     "192.0.2.194/25"
+    ]
+   },
+   {
+    "id": "dns",
+    "label": "dns-local",
+    "role": "resolver",
+    "addresses": [
+     "192.0.2.199/25"
+    ]
+   },
+   {
+    "id": "files",
+    "label": "files-01",
+    "role": "server",
+    "addresses": [
+     "192.0.2.213/25"
+    ]
+   },
+   {
+    "id": "rtr",
+    "label": "lab-router",
+    "role": "router",
+    "addresses": [
+     "192.0.2.129/25",
+     "198.51.100.1/25"
+    ]
+   },
+   {
+    "id": "app",
+    "label": "assignments-srv",
+    "role": "server",
+    "addresses": [
+     "198.51.100.102/25"
+    ]
+   }
+  ],
+  "receipts": [
+   {
+    "id": "p1",
+    "nodeId": "rtr",
+    "probe": "reach",
+    "observation": "Ping lab-router (192.0.2.129): reply from lab-router on the local network",
+    "hops": [
+     {
+      "from": "laptop",
+      "to": "rtr",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "id": "p2",
+    "nodeId": "laptop",
+    "probe": "service",
+    "observation": "Open https://assignments.summit.test:443: connection to 198.51.100.102 timed out",
+    "hops": [
+     {
+      "from": "laptop",
+      "to": "192.0.2.254",
+      "ok": false
+     }
+    ],
+    "ok": false
+   }
+  ]
+ },
+ "service": {
+  "title": "portal.summit.test refuses connections",
+  "app": {
+   "name": "portal.summit.test",
+   "port": 443
+  },
+  "clientId": "laptop",
+  "edges": [
+   {
+    "from": "laptop",
+    "to": "dns"
+   },
+   {
+    "from": "laptop",
+    "to": "rtr"
+   },
+   {
+    "from": "dns",
+    "to": "rtr"
+   },
+   {
+    "from": "rtr",
+    "to": "app"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "laptop",
+    "label": "laptop-84",
+    "role": "client",
+    "addresses": [
+     "203.0.113.194/25"
+    ]
+   },
+   {
+    "id": "dns",
+    "label": "dns-a",
+    "role": "resolver",
+    "addresses": [
+     "203.0.113.199/25"
+    ]
+   },
+   {
+    "id": "rtr",
+    "label": "site-router",
+    "role": "router",
+    "addresses": [
+     "203.0.113.129/25",
+     "198.51.100.1/25"
+    ]
+   },
+   {
+    "id": "app",
+    "label": "portal-srv",
+    "role": "server",
+    "addresses": [
+     "198.51.100.85/25"
+    ]
+   }
+  ],
+  "receipts": [
+   {
+    "id": "p1",
+    "nodeId": "rtr",
+    "probe": "reach",
+    "observation": "Ping site-router (203.0.113.129): reply from site-router on the local network",
+    "hops": [
+     {
+      "from": "laptop",
+      "to": "rtr",
+      "ok": true
+     }
+    ],
+    "ok": true
+   },
+   {
+    "id": "p2",
+    "nodeId": "laptop",
+    "probe": "service",
+    "observation": "Open https://portal.summit.test:443: connection to 198.51.100.85 was refused",
+    "hops": [
+     {
+      "from": "laptop",
+      "to": "rtr",
+      "ok": true
+     },
+     {
+      "from": "rtr",
+      "to": "app",
+      "ok": true
+     }
+    ],
+    "ok": false
+   }
+  ]
+ }
+}

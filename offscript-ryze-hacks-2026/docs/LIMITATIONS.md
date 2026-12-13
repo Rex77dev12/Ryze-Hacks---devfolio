@@ -14,15 +14,19 @@ Stated plainly so judges and users can weigh the results.
 
 ## The coach
 - The built-in coach is template text per skill and tier. It does not read the student's question; the AI coach does.
-- The AI coach has not been run against a live model in this build (no API key was available while building). Its adapter is tested with a mocked client. Run `npm run eval:tutor -- --live` with a key to measure real output.
+- The AI coach has not been run against a live model in this build (no API key was available while building). Its adapter is tested with a mocked client, and through the official SDK against a stand-in server that replays fixed replies. That proves the connection and the fallbacks, not how good a real model's hints are. Run `npm run eval:tutor -- --live` with a key to measure real output.
 - The output check uses patterns and the known answer labels. A paraphrased giveaway could pass it. The coach also never sees the answer, which limits what it could give away.
 
 ## Engineering
 - Sessions live in server memory: a restart ends them, and only one server instance can be used. A shared store would be needed to scale out.
 - Rate limits and the daily AI cap are per process.
-- No accounts, no teacher dashboard, no delayed (24-hour) re-check, no 3D view, no custom cursor.
+- Limits count per network address. With the defaults, everyone behind one shared address has 240 API requests a minute and 30 new sessions an hour between them. Raise both for a class (see [DEPLOY.md](DEPLOY.md)).
+- A timed-out AI call is tried once more, so a hint can take up to about 17 seconds before the built-in coach answers.
+- The 3D stage needs WebGL2 and hardware graphics. Without them the flat diagram is used.
+- In very short windows some marks on the stage are hidden so labels stay readable. The same facts stay in the caption and the device bar.
+- No accounts, no teacher dashboard, no delayed (24-hour) re-check.
 
 ## Not yet done (see STATUS.md)
-- No check in a real browser by a person, no screen-reader test, no accessibility audit, no mobile device test.
-- No deployment, no performance measurement.
+- Layout, keyboard use, contrast and speed were checked by a script in desktop Chrome on one laptop, with phone and tablet sizes simulated. No person has tested it, and it has not been tried in Safari or Firefox, on a real phone, on a slower graphics chip, or with a screen reader. No accessibility audit.
+- No deployment, so loading over a real connection has not been measured.
 - No student pilot. No user feedback exists yet.

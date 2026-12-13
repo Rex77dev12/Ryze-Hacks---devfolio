@@ -4,6 +4,8 @@ This repository holds our Ryze Hacks 2026 project (Undergraduate division, AI in
 
 **OFFSCRIPT** is a browser-based network troubleshooting lab: students practise with a guarded coach, then show the same skill without it on a network they have not seen.
 
+![The OFFSCRIPT landing page](offscript-ryze-hacks-2026/docs/images/1-landing.jpg)
+
 Everything is in [`offscript-ryze-hacks-2026/`](offscript-ryze-hacks-2026/). Start with its [README](offscript-ryze-hacks-2026/README.md).
 
 ```

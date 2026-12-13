@@ -16,17 +16,39 @@ Zero-dependency Node.js (20+, ES modules) server with a vanilla JavaScript front
 | `src/core/session.js` | State machine, actions, submit, advance, public view, report |
 | `src/tutor/` | Built-in coach, optional AI adapter, guard and output checks |
 | `src/server/` | HTTP routes, security headers, cookie session, CSRF check, validation, rate limits, static files |
-| `public/` | `index.html`, `app.js`, `styles.css` |
+| `public/app.js` | The page: API calls, views, answer form, and the one stage shared by every view |
+| `public/ui.js` | Small page pieces: elements, flat diagram, score bars, tables, skill graph |
+| `public/model.js` | Pure functions that decide what is lit, where devices stand and what each state is called (unit tested) |
+| `public/stage.js`, `public/gl.js` | 3D stage: what happens on it, and the WebGL2 renderer that draws it. Loaded only when needed |
+| `public/cursor.js` | Lens cursor |
+| `public/preview.json` | Landing page networks, recorded from the simulator by `scripts/record-preview.mjs` |
+| `public/styles.css`, `public/fonts/` | Design tokens and layout; two bundled fonts |
 | `tests/` | `node:test` suites |
-| `scripts/` | Coach evaluation and UI smoke test |
+| `scripts/` | Coach evaluation, UI smoke test, browser check, landing page recorder |
 
 ## Trust boundary
 
 The browser receives only the public scenario: title, symptoms, devices with addresses and the checks each allows, edges for drawing, and the option lists. Change options have shuffled opaque ids (`c1`…`c5`). The network model, the answer key, the evidence groups and the change appliers stay in the server process. A test asserts that none of these appear in the public view.
 
+## Front end
+
+The page keeps one copy of the public session and redraws from it after every reply. It never grades, guesses a result or works out the fault.
+
+```
+server reply ─▶ app.js ─▶ model.js (what is proven?) ─▶ stage.js ─▶ gl.js     3D stage
+                                                     └▶ ui.js plan()         flat diagram
+```
+
+- **Light follows evidence.** `litState` reads the `hops` in each reply. `afterSubmit` lights more only when the server says the fix works, and then only what every route to the app must use.
+- **The 3D stage is optional.** Every control is an HTML button. If WebGL2 is missing, runs in software, fails or is lost mid-session, the flat diagram takes over and the session continues.
+- **Security policy unchanged.** No inline script or style and nothing from another site. This is one reason the renderer is custom and not a library.
+- **The two-minute tour** is a demo session (`demo: true`) with one line of guidance, worked out by `tourStep` in `model.js`, and a way to skip ahead. Skipping submits the scenario blank through the normal API. A blank attempt shows a dash, its skills count as not tested, and it is never compared.
+
+Design reasons and extension points are in [DESIGN.md](DESIGN.md).
+
 ## Seeds
 
-`seed = HMAC-SHA256(OFFSCRIPT_SECRET, sessionId | family | phase | retry)`, truncated to 32 bits. The client cannot choose a seed. Demo mode uses a fixed public key instead, so demo scenarios are the same for everyone and are labelled "demo scenario" in the UI. Scenario generation uses mulberry32 seeded from that value; it is for reproducibility, not security.
+`seed = HMAC-SHA256(OFFSCRIPT_SECRET, sessionId | family | phase | retry)`, truncated to 32 bits. The client cannot choose a seed. A demo session (the tour) uses a fixed public key instead, so demo scenarios are the same for everyone and are labelled "demo scenario" in the UI. Scenario generation uses mulberry32 seeded from that value; it is for reproducibility, not security.
 
 ## Session state machine
 

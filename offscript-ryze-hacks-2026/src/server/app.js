@@ -38,7 +38,11 @@ export function createApp({ env = process.env, provider = null, now = () => Date
   const https = env.OFFSCRIPT_HTTPS === '1';
   const trustProxy = env.OFFSCRIPT_TRUST_PROXY === '1';
   const store = createStore({ ttlMs: Number(env.OFFSCRIPT_SESSION_TTL_HOURS || 168) * 3600 * 1000, now });
-  const general = rateLimiter({ limit: Number(env.OFFSCRIPT_RATE_PER_MIN || 240), windowMs: 60_000, now });
+  const perMinute = Number(env.OFFSCRIPT_RATE_PER_MIN || 240);
+  const general = rateLimiter({ limit: perMinute, windowMs: 60_000, now });
+  // Page files are cheap and one visit loads about a dozen, so they get their own,
+  // larger allowance: a class behind one address can open the page together.
+  const files = rateLimiter({ limit: perMinute * 10, windowMs: 60_000, now });
   const creates = rateLimiter({ limit: Number(env.OFFSCRIPT_SESSIONS_PER_HOUR || 30), windowMs: 3_600_000, now });
 
   function headers(res) {
@@ -226,7 +230,7 @@ export function createApp({ env = process.env, provider = null, now = () => Date
     try {
       const route = new URL(req.url, 'http://local').pathname;
       if (route === '/health') return send(res, 200, { ok: true });
-      if (!general(clientIp(req))) return fail(res, 429, 'rate_limited', 'Too many requests. Slow down a little.');
+      if (!(route.startsWith('/api/') ? general : files)(clientIp(req))) return fail(res, 429, 'rate_limited', 'Too many requests. Slow down a little.');
       if (route.startsWith('/api/')) return await api(req, res, route);
       return await serveStatic(req, res, route);
     } catch (err) {

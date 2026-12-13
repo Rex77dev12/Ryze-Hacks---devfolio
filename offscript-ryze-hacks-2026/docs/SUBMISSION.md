@@ -14,15 +14,22 @@ AI-assisted work and learning are not the same thing. A 2025 PNAS study of high-
 
 ## What it does
 
-A student fixes a broken fictional campus network three times. In baseline they work alone. In practice a coach gives tiered hints that never reveal the answer. Then the Independence Switch turns the coach off, and in transfer they fix a different network with the same kind of fault. Every observation (ping, name lookup, opening the app, reading a configuration) comes from a deterministic simulator. Answers are graded by code out of 100: diagnosis, evidence cited, the fix (applied to a copy of the network), and a prediction. The evidence map shows baseline, practice and transfer scores, the differences between them, a skill graph and the first skill to revisit. It is not an AI detector, a proctor or a certification.
+A student fixes a broken fictional campus network three times. In baseline they work alone. In practice a coach gives tiered hints that never reveal the answer. Then the Independence Switch turns the coach off, and in transfer they fix a different network with the same kind of fault. Every observation (ping, name lookup, opening the app, reading a configuration) comes from a deterministic simulator. Answers are graded by code out of 100: diagnosis, evidence cited, the fix (applied to a copy of the network), and a prediction. The evidence map shows baseline, practice and transfer scores, the differences between them, a skill graph and the first skill to revisit.
+
+The network stands on a dark 3D stage where light is evidence: blue marks what the student has proved, amber is the coach, and red is where a check stopped. When the coach leaves, its lamp goes out. It is not an AI detector, a proctor or a certification.
+
+## How it differs
+
+Network simulators, AI tutors and transfer tests already exist, and we did not invent them. Cisco Packet Tracer is a far richer simulator with auto-checked activities. Khanmigo guides learners with questions instead of answers, and Khan Academy studies whether students can do the next problem alone. NetPilot's AI tutor finds the fault in a networking lab and explains the fix. OFFSCRIPT puts three things in one short session: a coach that does not find the fault for you, a switch that turns it off, and a map that keeps what you did with help apart from what you did without it.
 
 ## How we built it
 
 - Node.js 20+ with no runtime dependencies: `node:http` server, vanilla JavaScript front end, `node:test` tests.
 - Seeded scenario generator over three fault families (name resolution, default gateway and routing, service availability), each with a baseline, practice and transfer variant. Fictional `.test` names and documentation-range addresses.
 - Server-side grading with bipartite matching of cited evidence; the answer key never leaves the server.
-- Guarded coach: the optional AI provider (Anthropic's API through the official SDK, model set by an environment setting) gets public observations and allowed next checks only. Its output is schema-checked and screened for links, injected instructions and giveaways; anything that fails becomes a built-in hint. Hints are refused outside practice and discarded if they arrive after a submit.
-- Accessibility: keyboard-reachable device list instead of the diagram, live-region announcements, text labels for every status, 44 px targets, larger text, high contrast and reduced motion, a table alternative for the skill graph.
+- Guarded coach: the optional AI provider (Anthropic's API through the official SDK, model set by an environment setting) gets public observations and allowed next checks only. Its output is schema-checked and screened for links, injected instructions and giveaways; anything that fails becomes a built-in hint. We checked every one of those paths through the official SDK against a local stand-in server. Hints are refused outside practice and discarded if they arrive after a submit.
+- A 3D stage drawn by our own small WebGL2 renderer: no library, model files or build step, and nothing loaded from other sites. It draws only when something changes, and a flat diagram with the same controls takes over when 3D is unavailable or not wanted.
+- Accessibility: every device is a keyboard-reachable button, live-region announcements, text labels for every status, 44 px targets, larger text, high contrast and reduced motion, a table alternative for the skill graph.
 
 ## Challenges
 
@@ -32,7 +39,7 @@ A student fixes a broken fictional campus network three times. In baseline they 
 
 ## Accomplishments
 
-- 46 automated tests pass, a UI smoke test drives a full run through the real server, and an offline coach evaluation tried 1,920 bad outputs and accepted none.
+- 61 automated tests pass, a scripted check plays 18 full sessions in real Chrome at different sizes and settings, a UI smoke test drives a full run through the real server, and an offline coach evaluation tried 1,920 bad outputs and accepted none.
 - [Add browser, phone and screen-reader results from the testing sheet, if done.]
 - [Add pilot results only if a real pilot ran. Otherwise: "We have not tested it with students yet."]
 
@@ -46,11 +53,11 @@ More subjects and fault families, measuring whether variants are equally hard, a
 
 ## Built with
 
-Node.js, JavaScript, HTML, CSS, SVG. Optional: Anthropic API (`@anthropic-ai/sdk`) for the coach. Testing only: jsdom.
+Node.js, JavaScript, WebGL2, HTML, CSS, SVG. Fonts: Archivo and Courier Prime (SIL Open Font License). Optional: Anthropic API (`@anthropic-ai/sdk`) for the coach. Testing only: jsdom, playwright-core.
 
 ## AI disclosure
 
-We used Claude Code (Anthropic's coding agent) to write the code, tests and documentation from our written specification. [Name any other AI tools the team used.] The team reviewed the work and can explain the simulator, scoring, phase guards, coach fallback and UI. In the product, the optional coach uses [the Anthropic model id actually set in OFFSCRIPT_TUTOR_MODEL, or "the built-in coach only" if no key was used]. Grading is deterministic code; the AI never grades.
+We used Claude Code (Anthropic's coding agent) to write the code, visual design, tests and documentation from our written specification. No image or 3D generation tool was used; the 3D shapes are drawn by code. [Name any other AI tools the team used.] The team reviewed the work and can explain the simulator, scoring, phase guards, coach fallback and UI. In the product, the optional coach uses [the Anthropic model id actually set in OFFSCRIPT_TUTOR_MODEL, or "the built-in coach only" if no key was used]. Grading is deterministic code; the AI never grades.
 
 ## Links
 
@@ -66,6 +73,7 @@ We used Claude Code (Anthropic's coding agent) to write the code, tests and docu
 - [ ] Work is new within the event dates; third-party code and assets credited; licence chosen; no secrets in code or history.
 - [ ] At least two families work end to end in a real browser (testing sheet section A and B).
 - [ ] Fresh install from the repo works; `npm test` passes; results in EVIDENCE.md are current.
+- [ ] The GitHub repository is public, or shared with the judges (it was private on 13 December).
 - [ ] Demo URL and repo link work in a private window with no sign-in.
 - [ ] Video is 3:00 or less and plays signed out.
 - [ ] README has a deployed demo link.

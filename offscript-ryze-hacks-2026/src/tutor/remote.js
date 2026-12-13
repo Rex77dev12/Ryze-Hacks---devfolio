@@ -33,19 +33,23 @@ export async function createRemoteProvider(env = process.env) {
   }
   const timeout = Number(env.OFFSCRIPT_TUTOR_TIMEOUT_MS || 8000);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout, maxRetries: 1 });
-  return makeProvider(client, env.OFFSCRIPT_TUTOR_MODEL);
+  return makeProvider(client, env.OFFSCRIPT_TUTOR_MODEL, env.OFFSCRIPT_TUTOR_EFFORT || 'low');
 }
 
-// Exported for tests with a mocked client.
-export function makeProvider(client, model) {
+// Exported for tests with a mocked client. Current models think before they
+// answer, and that thinking counts towards max_tokens and the timeout, so a
+// short hint asks for low effort. 'none' leaves the field out, for older models
+// that reject it.
+export function makeProvider(client, model, effort = 'low') {
+  const format = { type: 'json_schema', schema: OUTPUT_SCHEMA };
   return {
     name: 'remote',
     async hint(req) {
       const response = await client.messages.create({
         model,
-        max_tokens: 1024,
+        max_tokens: 2048,
         system: SYSTEM_PROMPT,
-        output_config: { format: { type: 'json_schema', schema: OUTPUT_SCHEMA } },
+        output_config: effort === 'none' ? { format } : { effort, format },
         messages: [{ role: 'user', content: JSON.stringify(req) }],
       });
       if (response.stop_reason === 'refusal') throw new Error('refused');

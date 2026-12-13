@@ -5,19 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OFFSCRIPT · network troubleshooting lab</title>
   <meta name="description" content="Practise troubleshooting a fictional network with a coach, then prove the skill without one.">
+  <meta name="theme-color" content="#101214">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
-<body>
+<body data-surface="stage">
   <a class="skip" href="#main">Skip to main content</a>
   <header class="top">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">⌁</span>
-      <span class="wordmark">OFFSCRIPT</span>
-    </div>
+    <div class="brand"><span class="wordmark"><b>OFF</b><i>SCRIPT</i></span></div>
     <nav id="stepper" class="stepper" aria-label="Lab progress"></nav>
-    <button id="prefs-toggle" class="btn ghost" type="button" aria-expanded="false" aria-controls="prefs">Display</button>
+    <button id="prefs-toggle" class="btn ghost small" type="button" aria-expanded="false" aria-controls="prefs">Display</button>
   </header>
   <section id="prefs" class="prefs" hidden aria-label="Display settings">
     <fieldset>
@@ -35,10 +34,21 @@
       <label><input type="radio" name="motion" value="system"> Follow my device</label>
       <label><input type="radio" name="motion" value="reduce"> Reduce</label>
     </fieldset>
+    <fieldset>
+      <legend>Network view</legend>
+      <label><input type="radio" name="view" value="stage"> 3D stage</label>
+      <label><input type="radio" name="view" value="flat"> Flat diagram</label>
+    </fieldset>
+    <fieldset>
+      <legend>Pointer</legend>
+      <label><input type="radio" name="pointer" value="lens"> Lens</label>
+      <label><input type="radio" name="pointer" value="system"> System</label>
+    </fieldset>
   </section>
-  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <section id="tour" class="tour" aria-label="Two-minute tour" hidden></section>
   <main id="main" tabindex="-1"></main>
-  <footer class="foot">
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <footer class="foot" data-surface="paper">
     <details>
       <summary>How it works</summary>
       <p>You fix a fictional campus network three times. First on your own (baseline), then with a coach (practice), then on a new network with the coach switched off (transfer). The transfer score is the one that shows what you can do on your own.</p>
@@ -50,7 +60,7 @@
     </details>
     <details>
       <summary>Accessibility</summary>
-      <p>Everything works with a keyboard. Each device has a button in the device list, so you never need the diagram. Status changes are announced. Colour is never the only signal: every state also has a text label. Use Display to enlarge text, raise contrast or reduce motion.</p>
+      <p>Everything works with a keyboard. Each device is a button, so you never need to click the picture. Status changes are announced. Colour is never the only signal: every state also has a text label. Use Display to enlarge text, raise contrast, reduce motion, swap the 3D stage for a flat diagram, or keep your own pointer.</p>
     </details>
     <p class="small">Built for Ryze Hacks 2026 · AI in Education.</p>
   </footer>

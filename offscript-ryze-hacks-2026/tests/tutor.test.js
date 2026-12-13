@@ -127,6 +127,19 @@ test('remote adapter: parses JSON text, treats refusal and truncation as failure
   await assert.rejects(mk({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'nope' }] }).hint({}));
 });
 
+test('the AI coach asks for low effort, can leave it out, and reads past thinking blocks', async () => {
+  const seen = [];
+  const client = { messages: { create: async (args) => {
+    seen.push(args);
+    return { stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '', signature: 'x' }, { type: 'text', text: '{"hint":"h","question":"q","nextProbeId":""}' }] };
+  } } };
+  assert.equal((await makeProvider(client, 'm').hint({})).hint, 'h');
+  await makeProvider(client, 'm', 'none').hint({});
+  assert.equal(seen[0].output_config.effort, 'low');
+  assert.equal('effort' in seen[1].output_config, false);
+  assert.ok(seen.every((a) => a.max_tokens >= 2048));
+});
+
 test('built-in tier 3 hint suggests an allowed check', async () => {
   const { store, s } = practiceSession('dns');
   const h3 = [];

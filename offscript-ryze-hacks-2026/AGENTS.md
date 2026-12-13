@@ -6,7 +6,10 @@ OFFSCRIPT: Node.js 20+, ESM, zero runtime dependencies. Read README.md, then doc
 
 - `npm test` — all tests (must pass before any commit)
 - `npm run eval:tutor` — offline coach safety evaluation (must report 0 wrongly accepted)
+- `npm install --no-save @anthropic-ai/sdk && npm run coach:connection` — AI coach path through the official SDK against a local stand-in (no key, no cost)
 - `npm install --no-save jsdom && npm run ui:smoke` — UI smoke test
+- `npm install --no-save playwright-core && npm run ui:browser` — layout, keyboard, contrast and speed in real Chrome (about eight minutes; add `-- layouts`, `robust`, `contrast` or `speed` for one part)
+- `node scripts/record-preview.mjs` — refresh the landing page after changing scenarios or the simulator
 - `npm start` — server on http://127.0.0.1:3000
 
 ## Hard rules
@@ -17,6 +20,8 @@ OFFSCRIPT: Node.js 20+, ESM, zero runtime dependencies. Read README.md, then doc
 - Never commit secrets, `.env` files or real student data. Settings are listed by name only in `.env.example`.
 - Never invent results, users, accessibility checks or deployment status in docs. Update docs/EVIDENCE.md only with output you actually ran.
 - Keep the AI usage disclosure in README.md accurate.
+- Read docs/DESIGN.md before changing `public/`. Light on the stage is evidence: never light a device or link that no check has shown to work. Colour has three meanings only.
+- Everything on the 3D stage must also work in the flat diagram and from the keyboard. Keep the security policy: no inline script or style, no outside files.
 
 ## Git policy (from the team, applies to every agent and subagent)
 

@@ -118,6 +118,17 @@ test('sessions are isolated and deletion removes them', async (t) => {
   assert.equal((await two.call('GET', '/api/session')).status, 200);
 });
 
+test('page files and API calls have separate limits', async (t) => {
+  const { server, base } = await boot({ OFFSCRIPT_RATE_PER_MIN: '2' });
+  t.after(() => server.close());
+  const page = async () => (await fetch(`${base}/styles.css`)).status;
+  for (let i = 0; i < 20; i += 1) assert.equal(await page(), 200);
+  assert.equal(await page(), 429); // ten times the API allowance, then refused
+  assert.equal((await fetch(`${base}/api/config`)).status, 200); // the API allowance is untouched
+  assert.equal((await fetch(`${base}/api/config`)).status, 200);
+  assert.equal((await fetch(`${base}/api/config`)).status, 429);
+});
+
 test('rate limits answer 429', async (t) => {
   const { server, base } = await boot({ OFFSCRIPT_SESSIONS_PER_HOUR: '2' });
   t.after(() => server.close());

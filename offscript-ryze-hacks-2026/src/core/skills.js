@@ -51,8 +51,11 @@ export function topoOrder(skills = SKILLS, edges = SKILL_EDGES) {
 topoOrder(); // fail fast at import if the shipped graph is ever broken
 
 // Skill statuses from one graded attempt (result.skills is a map id -> boolean).
+// An attempt handed in with every part empty shows nothing either way, so its
+// skills count as not tested, never as failed.
 export function skillStatuses(result) {
   const out = {};
+  if (result && result.parts && Object.values(result.parts).every((v) => v === null)) return skillStatuses(null);
   for (const s of SKILLS) {
     if (!result || !(s.id in result.skills)) out[s.id] = STATUS.NOT_TESTED;
     else out[s.id] = result.skills[s.id] ? STATUS.DEMONSTRATED : STATUS.NEEDS_PRACTICE;

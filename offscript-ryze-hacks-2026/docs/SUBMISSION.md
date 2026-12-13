@@ -57,13 +57,13 @@ Node.js, JavaScript, WebGL2, HTML, CSS, SVG. Fonts: Archivo and Courier Prime (S
 
 ## AI disclosure
 
-We used Claude Code (Anthropic's coding agent) to write the code, visual design, tests and documentation from our written specification. No image or 3D generation tool was used; the 3D shapes are drawn by code. [Name any other AI tools the team used.] The team reviewed the work and can explain the simulator, scoring, phase guards, coach fallback and UI. In the product, the optional coach uses [the Anthropic model id actually set in OFFSCRIPT_TUTOR_MODEL, or "the built-in coach only" if no key was used]. Grading is deterministic code; the AI never grades.
+We used Claude Code (Anthropic's coding agent) to write the code, visual design, tests and documentation from our written specification. No image or 3D generation tool was used; the 3D shapes are drawn by code. The demo video was also scripted and edited with Claude Code, and its narration is a synthetic voice (Kokoro-82M). [Name any other AI tools the team used.] The team reviewed the work and can explain the simulator, scoring, phase guards, coach fallback and UI. In the product, the optional coach uses [the Anthropic model id actually set in OFFSCRIPT_TUTOR_MODEL, or "the built-in coach only" if no key was used]. Grading is deterministic code; the AI never grades.
 
 ## Links
 
 - Demo: [deployed URL]
 - Code: https://github.com/Rex77dev12/Ryze-Hacks---devfolio (folder `offscript-ryze-hacks-2026`)
-- Video: [YouTube or Vimeo link, 3:00 or less]
+- Video: [YouTube or Vimeo link. The recorded file is 2:43]
 
 ---
 

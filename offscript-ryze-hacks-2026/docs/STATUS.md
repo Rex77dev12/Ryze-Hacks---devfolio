@@ -15,6 +15,7 @@
 - AI coach connection checked through the official SDK against a local stand-in, including every fallback.
 - A short comparison with existing tools in the [README](../README.md#how-it-differs-from-what-exists).
 - 61 automated tests, offline coach evaluation, UI smoke test, and a scripted check in real Chrome. Results in [EVIDENCE.md](EVIDENCE.md).
+- Demo video recorded on 13 December: 2:43, full HD, captions on screen. Not uploaded yet.
 - Documentation in this folder.
 
 ## Not done
@@ -33,6 +34,6 @@
 | T | Optional: set an API key and run `npm run eval:tutor -- --live` (uses paid API credit) |
 | T | Deploy (see [DEPLOY.md](DEPLOY.md)) and add the URL to the README. Raise the request limits if judges share one address |
 | T | Make the GitHub repository public, or give the judges access. It is private at the moment, so a judge cannot open the link |
-| T | Record the video ([DEMO_SCRIPT.md](DEMO_SCRIPT.md)) |
+| T | Upload the recorded video to YouTube or Vimeo and add the link ([DEMO_SCRIPT.md](DEMO_SCRIPT.md)). Make the repository public first |
 | T | Ryze registration and RYZE ID, team list, licence choice |
 | T | Fill in and post the Devpost submission ([SUBMISSION.md](SUBMISSION.md)) before 18 December, 1:15 PM IST |

@@ -113,6 +113,7 @@ Fictional, simplified networks; one learner, one session, no control group, so s
 
 - **Development:** The code, visual design, 3D shapes and documentation in this folder were written with Claude Code (Anthropic's coding agent), working from the team's written specification. The 3D shapes are drawn by code; no image or 3D generation tool was used. The team is responsible for reviewing and understanding it before submission.
 - **In the product:** The optional coach calls an Anthropic model through the official SDK, with the model chosen by the `OFFSCRIPT_TUTOR_MODEL` setting. The coach never grades: grading is deterministic code. With no provider configured, the built-in (non-AI) coach is used.
+- **Demo video:** Scripted, filmed and edited with Claude Code. Its narration is a synthetic voice (Kokoro-82M, run locally).
 
 ## Credits
 
@@ -126,7 +127,7 @@ Two fonts are bundled in `public/fonts/`, both under the SIL Open Font License 1
 | [docs/DESIGN.md](docs/DESIGN.md) | The visual identity: the idea, colours, type, motion, 3D stage, and how to extend it |
 | [docs/TESTING_SHEET.md](docs/TESTING_SHEET.md) | Manual test checklist for the teammate who tests |
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Exact commands and recorded results |
-| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Three-minute video plan |
+| [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | What the demo video shows, and a live demo in two minutes |
 | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Devpost draft and submission checklist |
 | [docs/JUDGING_MATRIX.md](docs/JUDGING_MATRIX.md) | Rubric criterion to artefact |
 | [docs/PILOT.md](docs/PILOT.md) | Optional small student pilot protocol |

@@ -12,15 +12,16 @@ For the teammate who tests. About 30 to 45 minutes. Write what you saw, not what
 
 | # | Do this | You should see | Result |
 |---|---|---|---|
-| A1 | Pick "Name resolution", tick Demo mode, press Try the lab | Baseline, "coach off", a network diagram and a device list | |
+| A1 | Pick "Name resolution", press "Demo mode: fixed scenarios" | Baseline, "Coach off · on your own", a 3D network view (or the flat diagram if your browser has no WebGL) and a device list | |
+| A1b | Press the rotate buttons, then Reset view, then Flat diagram, then 3D view | The view turns and resets; the flat diagram and the 3D view swap; the device list never changes | |
 | A2 | Before running checks | A short "How to work in the lab" list | |
-| A3 | Pick a device, run two or three checks | Each result appears under Observations with a Cite box | |
+| A3 | Pick a device, run two or three checks | The check's path lights up in the view; each result appears under Observations with a Cite box | |
 | A4 | Press Submit answer with nothing filled in | A confirm step; parts you skipped show "not attempted", not a hidden zero | |
 | A5 | Go to practice | The coach panel appears | |
 | A6 | Press Ask for a hint three times | Hints get more specific; each says "Built-in hint" (or "AI coach" if a key is set); the count goes down | |
 | A7 | Choose a fix and press Preview settings | A before and after of the setting, no score | |
 | A8 | Submit a correct answer | Score with a reason for every point | |
-| A9 | Switch the coach off and go to transfer | "Your turn — new scenario, same underlying skill" and no coach panel | |
+| A9 | Switch the coach off and go to transfer | A short animation, "Your turn — new scenario, same underlying skill", a "what changed" list (coach, devices, network, app, same skill) and no coach panel | |
 | A10 | Finish transfer, open the evidence map | B, P, T, the signed T − B and P − T, skill graph, table, every attempt | |
 | A11 | Download JSON | A file that opens and matches the screen | |
 | A12 | Delete my session | "Session deleted." Reloading starts fresh | |
@@ -33,7 +34,7 @@ For the teammate who tests. About 30 to 45 minutes. Write what you saw, not what
 | B2 | Full run on "Service availability" | |
 | B3 | In practice, submit a wrong answer, then use "Practise again on a new variant" | |
 | B4 | Get a skill marked "needs practice", check that "Revisit first" names it and the practise-again button works | |
-| B5 | Start two sessions without demo mode: are the networks different? | |
+| B5 | Start two sessions with "Try the lab" (not demo mode): are the networks different? | |
 | B6 | Two demo sessions: are they the same? | |
 
 ## C. Keyboard only (unplug or ignore the mouse)
@@ -54,6 +55,9 @@ For the teammate who tests. About 30 to 45 minutes. Write what you saw, not what
 | D3 | Display → reduced motion, and the system "reduce motion" setting: no sliding or fading | |
 | D4 | Browser zoom 200%: still usable | |
 | D5 | Status is never shown by colour alone | |
+| D6 | Display → Network view → Flat: the lab shows the 2D diagram, and it stays after a reload | |
+| D7 | Display → Pointer accent → On: a small dot follows the mouse, the normal pointer stays; with reduced motion on, no dot | |
+| D8 | With reduced motion on, run a check and do the Independence Switch: no camera movement or tracing animation, same information | |
 
 ## E. Phone
 

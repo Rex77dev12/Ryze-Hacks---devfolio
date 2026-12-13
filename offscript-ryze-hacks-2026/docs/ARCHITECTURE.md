@@ -16,7 +16,7 @@ Zero-dependency Node.js (20+, ES modules) server with a vanilla JavaScript front
 | `src/core/session.js` | State machine, actions, submit, advance, public view, report |
 | `src/tutor/` | Built-in coach, optional AI adapter, guard and output checks |
 | `src/server/` | HTTP routes, security headers, cookie session, CSRF check, validation, rate limits, static files |
-| `public/` | `index.html`, `app.js`, `styles.css` |
+| `public/` | `index.html`, `app.js` (screens and state), `styles.css` (design tokens and components), `js/layout.js` (network layout), `js/scene.js` (WebGL 3D view with flat fallback), `js/cursor.js` (optional pointer accent) |
 | `tests/` | `node:test` suites |
 | `scripts/` | Coach evaluation and UI smoke test |
 

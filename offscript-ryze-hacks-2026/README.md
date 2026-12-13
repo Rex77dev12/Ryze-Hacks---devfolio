@@ -4,7 +4,9 @@ OFFSCRIPT is a browser-based network troubleshooting lab for beginner IT, networ
 
 Built for **Ryze Hacks 2026**, Undergraduate division, **AI in Education** track.
 
-> Status: working prototype. Automated tests pass (see [docs/EVIDENCE.md](docs/EVIDENCE.md)). It has **not** yet been checked in a real browser by a person, deployed, or tried by students. See [docs/STATUS.md](docs/STATUS.md).
+> Status: working prototype. Automated tests and a headless Chrome run pass (see [docs/EVIDENCE.md](docs/EVIDENCE.md)). It has **not** yet been checked by a person in a real browser, deployed, or tried by students.
+
+![Practice lab with the 3D network view and the coach on](docs/screenshots/practice-lab-3d.png) See [docs/STATUS.md](docs/STATUS.md).
 
 ## The problem
 
@@ -19,6 +21,7 @@ OFFSCRIPT's answer is to make the difference visible: practise with help, then s
 - **Server-side grading out of 100:** diagnosis 30, evidence 30 (three groups of 10), fix 25, prediction 15. The fix is graded by applying it to a copy of the network and checking the app opens. Parts you skip show as "not attempted", never a silent zero. Every point comes with a reason. No time penalty.
 - **A guarded coach in practice only.** It gets public observations, the skill being practised, the hint tier and the allowed next checks. It never gets the answer key. Its output is checked on the server (links, injected instructions, naming the fault or the fix, unknown checks, extra fields); anything that fails is replaced by a built-in hint. Every hint carries its source: "AI coach" or "Built-in hint". The server refuses hints in baseline and transfer, and discards a hint that arrives after the student submitted.
 - **The Independence Switch.** Before transfer the coach visibly switches off: "Your turn — new scenario, same underlying skill".
+- **A 3D view of the same network.** Built in plain WebGL from the scenario data; each check traces its real path. A flat diagram and a device list are always available, and the view falls back to the flat diagram where WebGL is missing. Design notes: [docs/DESIGN.md](docs/DESIGN.md).
 - **Evidence map.** Baseline, practice and transfer scores (B, P, T), the signed changes T − B and P − T, a skill graph with prerequisites and a table version, every attempt with its reasons, and the first skill to revisit. Downloadable as JSON.
 
 ## Quickstart
@@ -37,6 +40,13 @@ The UI smoke test needs jsdom, which is not a project dependency:
 ```
 npm install --no-save jsdom
 npm run ui:smoke
+```
+
+The headless Chrome check (full run on desktop, phone size and reduced motion, with screenshots) needs two packages that are also not project dependencies:
+
+```
+npm install --no-save @sparticuz/chromium@131 puppeteer-core@23
+npm run browser:check
 ```
 
 ### Optional: switch on the AI coach
@@ -70,7 +80,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Scenario design and s
 
 ## Accessibility
 
-Every action has a keyboard-reachable button, including a device list that replaces the diagram. Status changes are announced through a live region. Colour is never the only signal (every state has a text label). Targets are at least 44 px. Display settings: larger text, high contrast and reduced motion (the system setting is also respected). The skill graph has a table alternative. These are design choices; no formal accessibility audit or screen-reader test has been done yet.
+Every action has a keyboard-reachable button, including a device list that replaces the diagram. Status changes are announced through a live region. Colour is never the only signal (every state has a text label). Targets are at least 44 px. Display settings: larger text, high contrast, reduced motion (the system setting is also respected), a flat network view instead of 3D, and an optional pointer accent that is off by default. The skill graph has a table alternative. These are design choices; no formal accessibility audit or screen-reader test has been done yet.
 
 ## Privacy
 
@@ -87,12 +97,13 @@ Fictional, simplified networks; one learner, one session, no control group, so s
 
 ## Credits
 
-No third-party code, fonts, images or libraries are bundled. Optional, installed by you: `@anthropic-ai/sdk` (AI coach) and `jsdom` (UI smoke test only). Research cited above belongs to its authors.
+No third-party code, fonts, images or libraries are bundled. Optional, installed by you: `@anthropic-ai/sdk` (AI coach), `jsdom` (UI smoke test only), and `@sparticuz/chromium` with `puppeteer-core` (headless Chrome check only). Research cited above belongs to its authors.
 
 ## Documents
 
 | Document | What it is for |
 |---|---|
+| [docs/DESIGN.md](docs/DESIGN.md) | Visual design, colour meanings, the 3D view and motion |
 | [docs/STATUS.md](docs/STATUS.md) | What is done, what is not, what is left for the team |
 | [docs/TESTING_SHEET.md](docs/TESTING_SHEET.md) | Manual test checklist for the teammate who tests |
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Exact commands and recorded results |

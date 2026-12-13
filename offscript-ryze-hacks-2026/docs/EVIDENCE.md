@@ -2,7 +2,7 @@
 
 Recorded results only. Nothing here is estimated. Re-run the commands and replace a row if anything changes.
 
-Environment for the rows below: Linux container, Node.js v22.23.5, recorded 12 December 2026 (IST), from the `offscript-ryze-hacks-2026` folder, no network access needed.
+Environment for the rows below: Linux container, Node.js v22.23.5, recorded 12 December 2026 and re-run 13 December 2026 (IST) after the frontend redesign, from the `offscript-ryze-hacks-2026` folder, no network access needed.
 
 ## Automated checks
 
@@ -11,7 +11,8 @@ Environment for the rows below: Linux container, Node.js v22.23.5, recorded 12 D
 | Unit, property and HTTP tests | `npm test` (runs `node --test tests/*.test.js`) | 46 tests, 46 pass, 0 fail, about 0.4 s |
 | Coach safety evaluation (offline) | `npm run eval:tutor` | 540 built-in hints checked, 0 failed the safety check. 1,920 deliberately bad model outputs tried, 0 wrongly accepted. Exit code 0 |
 | UI smoke test (jsdom driving the real server) | `npm install --no-save jsdom` then `npm run ui:smoke` | 17 of 17 checks passed (list below) |
-| Static files and health | `npm start`, then requests with curl | `/` 200 text/html, `/app.js` 200, `/styles.css` 200, `/favicon.svg` 200, `/nope` 404, `/health` `{"ok":true}`. Security headers and cookie flags present |
+| Full run in headless Chrome | `npm install --no-save @sparticuz/chromium@131 puppeteer-core@23` then `npm run browser:check` | 22 of 22 checks passed (13 December). Environment: HeadlessChrome 131 on Linux, software graphics. Three runs: desktop 1440×900, phone 390×844, reduced motion 1280×800. Each run: 3D view shown, baseline, practice (with a hint) and transfer scored 100, switch shows coach off, no sideways scrolling, no console errors. Desktop run also checked that Tab and Enter select a device and keep focus on it |
+| Static files and health | `npm start`, then requests with curl | `/` 200 text/html, `/app.js` 200, `/styles.css` 200, `/favicon.svg` 200, `/js/scene.js`, `/js/layout.js`, `/js/cursor.js` 200, `/nope` 404, `/health` `{"ok":true}`. Security headers and cookie flags present |
 
 ### What the 46 tests cover
 
@@ -49,13 +50,17 @@ Environment for the rows below: Linux container, Node.js v22.23.5, recorded 12 D
 
 Landing renders; baseline shows coach off; no coach panel outside practice; three observations cited and scored 100 in each of baseline, practice and transfer; practice shows the coach panel; the hint is labelled with its source; the Independence Switch shows before transfer; B, P and T are 100; skill statuses are shown as text; the skill table alternative is present; the session is deleted on the server.
 
-The smoke test plays a perfect run with the built-in coach. jsdom does not lay out or paint, so it says nothing about how the page looks.
+The smoke test plays a perfect run with the built-in coach. jsdom does not lay out or paint, so it says nothing about how the page looks. jsdom has no WebGL, so the smoke test covers the flat-diagram fallback.
+
+### Headless Chrome check
+
+`scripts/browser-check.mjs` starts the server, drives a real Chrome engine through a full dns run, and saves screenshots. It answers using the server's answer key, so it checks that the screens work, not that a student can solve them. Headless Chrome with software graphics is not the same as a person using a real browser.
 
 ## Not yet done (no results exist)
 
 | Check | Who | Result |
 |---|---|---|
-| Real browser check (desktop and phone) | Teammate, using [TESTING_SHEET.md](TESTING_SHEET.md) | Not run |
+| Real browser check by a person (desktop and phone, including Safari or Firefox) | Teammate, using [TESTING_SHEET.md](TESTING_SHEET.md) | Not run. Only headless Chrome so far (row above) |
 | Screen reader pass | Teammate | Not run |
 | Live AI coach run with a real key | T (costs API credit) | Not run. `npm run eval:tutor -- --live` once a key is set |
 | Deployed URL works in a private window | T | Not deployed |

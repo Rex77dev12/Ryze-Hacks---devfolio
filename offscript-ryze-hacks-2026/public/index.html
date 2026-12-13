@@ -13,7 +13,7 @@
   <a class="skip" href="#main">Skip to main content</a>
   <header class="top">
     <div class="brand">
-      <span class="logo" aria-hidden="true">⌁</span>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="7" fill="#171c1f" stroke="#3a454a"/><path d="M6 18h5l3-8 3 8h5" fill="none" stroke="#5fd1b5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="18" r="2.2" fill="#f0a64a"/></svg></span>
       <span class="wordmark">OFFSCRIPT</span>
     </div>
     <nav id="stepper" class="stepper" aria-label="Lab progress"></nav>
@@ -35,6 +35,16 @@
       <label><input type="radio" name="motion" value="system"> Follow my device</label>
       <label><input type="radio" name="motion" value="reduce"> Reduce</label>
     </fieldset>
+    <fieldset>
+      <legend>Network view</legend>
+      <label><input type="radio" name="view" value="3d"> 3D (falls back to flat if your device can't draw it)</label>
+      <label><input type="radio" name="view" value="2d"> Flat diagram</label>
+    </fieldset>
+    <fieldset>
+      <legend>Pointer accent</legend>
+      <label><input type="radio" name="pointer" value="off"> Off</label>
+      <label><input type="radio" name="pointer" value="on"> On (mouse only; your normal pointer stays)</label>
+    </fieldset>
   </section>
   <p id="status" class="status" role="status" aria-live="polite"></p>
   <main id="main" tabindex="-1"></main>
@@ -50,7 +60,7 @@
     </details>
     <details>
       <summary>Accessibility</summary>
-      <p>Everything works with a keyboard. Each device has a button in the device list, so you never need the diagram. Status changes are announced. Colour is never the only signal: every state also has a text label. Use Display to enlarge text, raise contrast or reduce motion.</p>
+      <p>Everything works with a keyboard. Each device has a button in the device list, so you never need the diagram. Status changes are announced. Colour is never the only signal: every state also has a text label. The 3D network view is decoration over the same data: the device list does everything it does, and Display switches it to a flat diagram. Use Display to enlarge text, raise contrast or reduce motion.</p>
     </details>
     <p class="small">Built for Ryze Hacks 2026 · AI in Education.</p>
   </footer>

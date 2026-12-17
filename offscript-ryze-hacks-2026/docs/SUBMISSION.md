@@ -41,7 +41,7 @@ Network simulators, AI tutors and transfer tests already exist, and we did not i
 
 - 61 automated tests pass, a scripted check plays 18 full sessions in real Chrome at different sizes and settings, a UI smoke test drives a full run through the real server, and an offline coach evaluation tried 1,920 bad outputs and accepted none.
 - [Add browser, phone and screen-reader results from the testing sheet, if done.]
-- [Add pilot results only if a real pilot ran. Otherwise: "We have not tested it with students yet."]
+- We have not tested it with students yet.
 
 ## What we learned
 
@@ -57,13 +57,13 @@ Node.js, JavaScript, WebGL2, HTML, CSS, SVG. Fonts: Archivo and Courier Prime (S
 
 ## AI disclosure
 
-We used Claude Code (Anthropic's coding agent) to write the code, visual design, tests and documentation from our written specification. No image or 3D generation tool was used; the 3D shapes are drawn by code. The demo video was also scripted and edited with Claude Code, and its narration is a synthetic voice (Kokoro-82M). [Name any other AI tools the team used.] The team reviewed the work and can explain the simulator, scoring, phase guards, coach fallback and UI. In the product, the optional coach uses [the Anthropic model id actually set in OFFSCRIPT_TUTOR_MODEL, or "the built-in coach only" if no key was used]. Grading is deterministic code; the AI never grades.
+We used Claude Code (Anthropic's coding agent) to write the code, visual design, tests and documentation from our written specification. No image or 3D generation tool was used; the 3D shapes are drawn by code. The demo video was recorded, captioned and edited with Claude Code from a scripted run of the real app; it is silent, with captions and no voice, and its sped-up parts are labelled. [Name any other AI tools the team used.] The team reviewed the work and can explain the simulator, scoring, phase guards, coach fallback and UI. In the product, the optional coach can call an Anthropic model when the server has an API key; no key was set for our tests or the demo video, so everything shown uses the built-in (non-AI) coach. Grading is deterministic code; the AI never grades.
 
 ## Links
 
-- Demo: [deployed URL]
+- Demo: no hosted demo. Run it locally with Node 20+ and `npm start` (steps in the README), or watch the video.
 - Code: https://github.com/Rex77dev12/Ryze-Hacks---devfolio (folder `offscript-ryze-hacks-2026`)
-- Video: [YouTube or Vimeo link. The recorded file is 2:43]
+- Video: https://youtu.be/boobNKFAOAo (2:47)
 
 ---
 
@@ -73,10 +73,10 @@ We used Claude Code (Anthropic's coding agent) to write the code, visual design,
 - [ ] Work is new within the event dates; third-party code and assets credited; licence chosen; no secrets in code or history.
 - [ ] At least two families work end to end in a real browser (testing sheet section A and B).
 - [ ] Fresh install from the repo works; `npm test` passes; results in EVIDENCE.md are current.
-- [ ] The GitHub repository is public, or shared with the judges (it was private on 13 December).
+- [x] The GitHub repository is public (17 December).
 - [ ] Demo URL and repo link work in a private window with no sign-in.
 - [ ] Video is 3:00 or less and plays signed out.
-- [ ] README has a deployed demo link.
+- [ ] README has a deployed demo link (optional: the rules accept a public repository link instead).
 - [ ] Every placeholder in this draft replaced or deleted.
 - [ ] No claims about effectiveness, uniqueness, accessibility or security beyond what was checked.
 - [ ] Someone on the team can explain seeds, simulator, scoring, phase guards, coach fallback, UI and limitations without help.

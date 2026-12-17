@@ -2,39 +2,37 @@
 
 ## The video
 
-Recorded on 13 December 2026 from the real app: 2:43 long, 1920 × 1080, with captions on screen. The limit is 3:00. It is not uploaded yet, so there is no link here.
+**Watch it:** https://youtu.be/boobNKFAOAo
+
+Recorded on 17 December 2026 from the real app (main branch, commit 022493f): 2:47 long, 1920 × 1080, silent, with captions burned in. The limit is 3:00.
 
 What a viewer should know:
 
-- A script played the session and chose the answers on purpose. The scores are not a student's result.
-- The coach is the built-in one. No AI model was connected.
-- The study is about a different tool.
-- Nothing is sped up. The narration is a synthetic voice (Kokoro-82M).
+- A script played the session and chose the answers on purpose. The scores (35, 100, 90) are what the app gave that scripted run. They are not a student's result.
+- The coach is the built-in hints. No AI model was connected.
+- The study on the landing page is about a different tool.
+- There is no narration and no voice of any kind; the captions carry the story.
+- Parts are sped up, and each sped-up part shows a corner label such as "2x speed" (1.25× to 3×). Each result screen is held still for 1.5 to 2.5 seconds so the score can be read.
+- It was captured in a headless Chrome browser in a cloud workspace at 1280 × 720 and scaled up to 1080p, so text is slightly soft. The 3D stage was drawn without a graphics card there, so its animation is choppy (about 4 to 8 updates a second).
+- The capture, captions and edit were scripted with Claude Code.
 
-| Time | On screen | Narration |
+| Time | On screen (speed) | Caption |
 |---|---|---|
-| 0:00 | Landing page. The Coach light is switched off; two checks light only what they reach | "AI can help students get through their practice. But can they still solve the problem once the AI is gone?" |
-| 0:09 | The study chart on the landing page | "In a 2025 study of nearly a thousand high-school students, GPT-4 raised practice grades in maths by 48%." |
-| 0:18 | The same chart | "When it was taken away, they did 17% worse than students who never had it." |
-| 0:23 | The three networks section | "OFFSCRIPT is for people starting out in networking, IT support and cybersecurity." |
-| 0:28 | The same section | "You fix a broken network three times: alone, with a coach, then alone again on a network you have never seen." |
-| 0:37 | Baseline: a ping that works | "First, alone. You choose a device and run a check. Light is evidence: a device lights up only when a check really reaches it." |
-| 0:45 | A ping that stops at an address nobody owns | "Red marks where a check stopped. Every result comes from a network simulator, not from an AI." |
-| 0:50 | Two pieces of evidence, wrong cause, wrong fix: 35 | "This first try finds some evidence, but names the wrong cause." |
-| 0:57 | Two hints, then the third swings the lamp to a device | "Now the coach joins, as an amber lamp. It asks questions, and points at what to check next." |
-| 1:04 | The suggested check, two more, then the answer: 100 | "It can be an AI model or, as in this video, our built-in hints. Either way, it never sees the answer key, and it never gives a grade." |
-| 1:16 | The result | "With the coach, full marks. So now we take it away." |
-| 1:23 | Three seconds of silence while the lamp goes out and a new network rises | "A new network, with the same kind of fault. This is the score that counts." |
-| 1:27 | Two checks and the answer | "You find the evidence, name the cause, choose a fix, and predict what it will do." |
-| 1:34 | The fix works and the light runs to the app: 90, with the reasons | "Then the server tries your fix on a copy of the network. Plain code does the grading, with a reason for every point." |
-| 1:43 | The three scores | "The evidence map keeps them apart: amber for the score with help, blue for what you did alone." |
-| 1:48 | The skill steps, then "Revisit first" | "With the coach, 100. Alone, 90: the right answer, but no evidence for the cause. So it names the skill to revisit first." |
-| 1:57 | Practice and transfer rows side by side | "Network simulators exist, and so do AI tutors. We did not find one that shows the same skill with help and without it, side by side." |
-| 2:06 | A check run from the keyboard, then large text, high contrast and the flat diagram | "It works from the keyboard, with larger text, high contrast, or a flat diagram. No sign-up, no names, no timer." |
-| 2:14 | The simulator's source | "We built it with Claude Code, in plain JavaScript, with our own simulator and 3D stage." |
-| 2:20 | Saved output of `npm test` and `npm run eval:tutor` | "61 automated tests pass. We also tried 1,920 bad hints on the coach's safety filter, and none got through." |
-| 2:29 | Landing page, coach off | "We have not tested it with students yet, so we do not claim that it improves learning. That is the next step." |
-| 2:36 | End card: repository link, Claude Code and synthetic voice credited | "OFFSCRIPT. Learn with a coach. Prove it without one." |
+| 0:00 | Landing page (real speed) | "Silent demo with captions. A script plays the app, so the scores below are not a student's." |
+| 0:05 | Landing page, coach lamp | "AI can help students get through practice. But can they still solve the problem once the AI is gone?" / "The amber lamp is the coach. On, the whole network is lit for you. Off, only what you check lights up." |
+| 0:19 | The study chart | "A 2025 study of nearly 1,000 high-school students: GPT-4 raised maths practice grades by 48%." / "When it was taken away, they did 17% worse than students who never had it." |
+| 0:27 | The three networks section | "OFFSCRIPT is for people starting out in networking, IT support and cybersecurity." / "You fix a broken network three times: alone, with a coach, then alone on a network you have never seen." |
+| 0:34 | Round 1 alone (2×): a ping that works, then one that stops at 192.0.2.254 | "Round 1, alone. Pick a device and run a check…" / "Red marks where a check stopped. Every result comes from a network simulator, not from an AI." |
+| 0:46 | Two cited checks, wrong cause and wrong fix: 35 | "This first try cites some evidence, but names the wrong cause and the wrong fix." / "Score alone: 35 out of 100." |
+| 0:59 | Round 2 with the coach (3×): three built-in hints, the lamp swings to printer-2f, three checks, full answer: 100 | "Round 2: the coach joins as an amber lamp…" / "Here it is our built-in hints, not an AI model. Either way it never sees the answer key and never grades." / "With the coach: 100 out of 100." |
+| 1:29 | The switch (real speed): coach off, a new network rises | "The lamp goes out. A new network, the same kind of fault. This is the score that counts." |
+| 1:37 | Round 3 alone on a new network (2.5×): two checks, cause, fix and prediction: 90 | "The server tries the fix on a copy of the network. Plain code grades it, with a reason for every point." / "Score alone on a new network: 90. Right cause and fix, but only 2 of the 3 pieces of evidence." |
+| 1:56 | Evidence map (1.25×): 35, 100, 90, "Revisit first", skills before and after | "The evidence map keeps the scores apart…" / "It names the skill to revisit first: diagnosing gateways and routes." |
+| 2:16 | Keyboard and display settings (1.75×) | "It works from the keyboard: Tab to a device, Enter to run a check." / "Larger text, high contrast, or a flat diagram instead of the 3D stage. No sign-up and no timer." |
+| 2:28 | Terminal output from 17 December: `npm test` 61/61, `npm run eval:tutor` 540 hints checked with 0 failed, 1,920 bad outputs with 0 accepted | "61 automated tests pass. We tried 1,920 bad hints on the coach's safety filter, and none got through." |
+| 2:38 | End card: name, tagline, repository link, "Built with Claude Code", and "Silent recording with captions · scripted run · built-in coach, no AI model" | "We have not tested it with students yet, so we do not claim it improves learning. That is the next step." |
+
+An earlier voice-over version (2:43, synthetic Kokoro-82M narration, real speed) was described in this file on 13 December. It is not the uploaded video, and its file is not in this repository.
 
 ## Live demo in about two minutes
 
@@ -52,12 +50,10 @@ To show real differences between attempts, play baseline and practice in full. N
 
 If the 3D stage does not appear, carry on. The flat diagram has the same buttons and the same steps.
 
-## Before uploading
+## Uploaded
 
-- Make the repository public first. The video shows its address.
-- Upload as public or unlisted on YouTube or Vimeo, with the captions file.
-- Play it in a private window while signed out.
-- Put the link in [SUBMISSION.md](SUBMISSION.md) and the README.
+- Repository made public and video uploaded to YouTube by the team on 17 December 2026.
+- Before submitting, play https://youtu.be/boobNKFAOAo in a private window while signed out.
 
 ## If you record a new one
 
